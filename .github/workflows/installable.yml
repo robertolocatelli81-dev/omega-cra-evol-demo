@@ -103,7 +103,7 @@ jobs:
           gh release download "v$V" -R "$SRC" -D rel
           cd rel && sha256sum -c SHA256SUMS
       - id: cra
-        uses: robertolocatelli81-dev/omega-cra-evol@v0.10.0
+        uses: robertolocatelli81-dev/omega-cra-evol@af15f4aacae5f1d85a1d7bd3cbcee9ced799c742 # v0.10.0
         with:
           args: >-
             verify rel/omega-cra-evol-0.10.0-cra_pack.json
