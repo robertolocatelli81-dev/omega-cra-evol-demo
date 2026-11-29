@@ -10,7 +10,7 @@ than the listed ones, `docker run` without -e/--env, checkout without persisted 
 `env` dump or uploaded artifact; the frame the token lives in is fixed too (the triggers, `permissions: contents: read`
 once and nowhere else, GitHub-hosted runners, no container, no `shell:` but bash). Anything new fails with its reason.
 
-One use is outside this file: the action `robertolocatelli81-dev/omega-cra-evol@v0.10.0` takes the job token by
+One use is outside this file: the action `robertolocatelli81-dev/omega-cra-evol` (pinned to the commit of v0.10.0) takes the job token by
 itself (its input `token` defaults to `github.token`; the run log shows `token: ***`) and gives it to its own first
 step, which runs `docker pull`, `docker inspect` and `gh attestation verify`; the `cra` container runs in the action's
 second step, without it. That is the action's file (action.yml at v0.10.0, read 2026-11-29), not checked here.
@@ -31,7 +31,7 @@ EXPRESSIONS = {"github.token", "steps.cra.outputs.image", "steps.cra.outputs.exi
                "matrix.python"}
 USES = {"actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "robertolocatelli81-dev/omega-cra-evol@v0.10.0"}
+        "robertolocatelli81-dev/omega-cra-evol@af15f4aacae5f1d85a1d7bd3cbcee9ced799c742"}   # the commit of the signed tag v0.10.0
 TOKEN_COMMANDS = {"gh", "cd", "sha256sum"}     # what a step holding the token may run
 TOKEN_RUNS = {                                 # ... and the whole text of its commands (no $(...), `...`, & or >(...))
     'gh release download "v$V" -R "$SRC" -D rel\ncd rel && sha256sum -c SHA256SUMS',

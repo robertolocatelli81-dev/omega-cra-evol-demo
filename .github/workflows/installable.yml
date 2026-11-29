@@ -4,7 +4,7 @@ name: installable
 # signed evidence pack published with the release (and refusing a tampered copy):
 #   pip      — the wheel from the PEP 503 index of the GitHub Releases
 #   image    — ghcr.io/robertolocatelli81-dev/omega-cra-evol, provenance checked with `gh attestation verify` first
-#   action   — `uses: robertolocatelli81-dev/omega-cra-evol@v0.10.0`
+#   action   — `uses: robertolocatelli81-dev/omega-cra-evol@<the commit of the tag v0.10.0>`
 
 on:
   push:

@@ -13,7 +13,7 @@ the release:
 |---|---|---|
 | `pip` | `pip install --index-url https://robertolocatelli81-dev.github.io/pypi/ omega-cra-evol` | release files checked against `SHA256SUMS`; a tampered pack must fail |
 | `image` | `docker run ghcr.io/robertolocatelli81-dev/omega-cra-evol:0.10.0` | `gh attestation verify`: built by the release workflow, at the release tag |
-| `action` | `uses: robertolocatelli81-dev/omega-cra-evol@v0.10.0` | the action verifies the provenance of the image digest it pulled, then runs it without network |
+| `action` | `uses: robertolocatelli81-dev/omega-cra-evol@af15f4aacae5f1d85a1d7bd3cbcee9ced799c742 # v0.10.0` (the commit of the tag) | the action verifies the provenance of the image digest it pulled, then runs it without network |
 
 Copy the job you need into your own workflow and replace the release's pack with yours.
 
